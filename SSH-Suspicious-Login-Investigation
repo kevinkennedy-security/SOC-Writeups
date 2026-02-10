@@ -1,0 +1,29 @@
+# SSH Suspicious Login Investigation (SOC Lab)
+
+## Scenario Context
+During a simulated SOC monitoring exercise, a SIEM alert indicated a successful SSH authentication from an external IP address not previously associated with the environment.
+
+## Technical Observation
+The SIEM dashboard displayed a successful SSH login over port 22 originating from an unfamiliar external IP address. Due to the sensitive nature of SSH access and its potential for privileged activity, the event warranted further investigation.
+
+## Investigation & Validation
+The source IP address was reviewed using IP reputation tools, which showed prior association with multiple reported malicious activities. Additional validation using network scanning confirmed that port 22 was externally accessible, identifying a potential attack vector.
+
+## Risk Interpretation
+Unauthorized SSH access presents a high security risk, including the potential for credential compromise, data exfiltration, unauthorized system modification, or service disruption. If unaddressed, such access could negatively impact system confidentiality, integrity, and availability.
+
+## Response & Escalation
+Findings were escalated to the team lead in accordance with incident handling procedures. Upon approval, the source IP address was blocked at the firewall to reduce the immediate risk of continued unauthorized access.
+
+## Recommended Actions
+- Review and restrict SSH access to trusted IP ranges where feasible  
+- Evaluate the necessity of exposing port 22 externally  
+- Implement stronger authentication controls and enhanced monitoring for anomalous login activity  
+
+## Key Takeaways
+This exercise reinforced that many security incidents result from exposed services and insufficient access controls rather than sophisticated attack techniques. Continuous monitoring and basic hardening measures remain critical components of effective security operations.
+
+---
+
+**Disclaimer:**  
+This write-up is based on a simulated lab environment for educational purposes. No real production systems or data were involved.
